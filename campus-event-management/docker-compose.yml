@@ -1,0 +1,24 @@
+services:
+  backend:
+    image: ${IMAGE_PREFIX:-campus-event-management}/backend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      PORT: 5000
+    expose:
+      - "5000"
+    networks:
+      - campus-net
+
+  frontend:
+    image: ${IMAGE_PREFIX:-campus-event-management}/frontend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - campus-net
+
+networks:
+  campus-net:
+    driver: bridge
